@@ -1,14 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<html class="dark" lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <title>Noble Edge Group - Homepage</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+            }
+        </style>
+        <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#46ec13",
+                "background-light": "#f6f8f6",
+                "background-dark": "#142210",
+                },
+                fontFamily: {
+                "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+            },
+        }
+        </script>
+        <style type="text/tailwindcss">
+            @layer utilities {
+                .offcanvas-open {
+                    transform: translateX(0);
+                }
+            }
+        </style>
 </head>
-<body>
-    <h1>Hello About page</h1>
-    {% for user in users %}
-        {{ user.name}}
-    {% endfor %}
+<body class="bg-background-light dark:bg-background-dark font-display" x-data="{ isMenuOpen: false }">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-20 flex flex-1 justify-center py-5 w-full">
+<div class="layout-content-container flex flex-col max-w-7xl flex-1 w-full">
+<header class="relative flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-4 md:px-6 py-4">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">Noble Edge Group</h2>
+</div>
+<nav class="hidden lg:flex flex-1 justify-end items-center gap-6">
+<div class="flex items-center gap-6">
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Oil &amp; Gas</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Agribusiness</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Gold Mining</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Careers</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Grants &amp; Funding</a>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+<span class="truncate">Contact Us</span>
+</button>
+</nav>
+<button @click="isMenuOpen = !isMenuOpen" class="lg:hidden text-white">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<div :class="{'offcanvas-open': isMenuOpen}" class="lg:hidden fixed inset-0 z-50 transition-transform duration-300 ease-in-out transform translate-x-full offcanvas-menu">
+<div @click="isMenuOpen = false" class="absolute inset-0 bg-black/50"></div>
+<div class="relative w-80 h-full bg-background-dark shadow-lg ml-auto p-6 flex flex-col">
+<button @click="isMenuOpen = false" class="absolute top-6 right-6 text-white/70 hover:text-white">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+<div class="flex items-center gap-3 text-white mb-10">
+<div class="size-7 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold">Noble Edge Group</h2>
+</div>
+<nav class="flex flex-col gap-6 text-lg">
+<a class="text-white font-medium hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-white font-medium hover:text-primary transition-colors" href="#">Oil &amp; Gas</a>
+<a class="text-white font-medium hover:text-primary transition-colors" href="#">Agribusiness</a>
+<a class="text-white font-medium hover:text-primary transition-colors" href="#">Gold Mining</a>
+<a class="text-white font-medium hover:text-primary transition-colors" href="#">Careers</a>
+<a class="text-white font-medium hover:text-primary transition-colors" href="#">Grants &amp; Funding</a>
+<a class="text-white font-medium hover:text-primary transition-colors" href="#">Contact Us</a>
+</nav>
+</div>
+</div>
+</header>
+<main class="flex flex-col gap-10 md:gap-16 lg:gap-20">
+<div class="@container pt-10">
+<div class="flex min-h-[60vh] md:min-h-[70vh] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:rounded-xl items-center justify-center p-6 text-center" data-alt="Abstract image of industrial machinery silhouetted against a sunrise." style='background-image: linear-gradient(rgba(20, 34, 16, 0.7) 0%, rgba(20, 34, 16, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCMQN175b9M0oZFZx_PkywrdVIWquxMGArx1Dj4VGSwuW6H_daKWBC41DnbUwatXCvxCoQozkakj-gXzbCiN9wCDt8H8Yg7UsKZGLs9ymN1vWjFSlXbSM9hRH7cJobnCpcTL42GxpSPiHk2Ly1vQMQdIKVEWEnoygHp6NqB1bBy6PT20vXeKz3CJDV7mTu02INIxR4vZpLaPOuQNqnrNQMk8djgJqU7xbdyd9DirC5aGtU93wLxf2V33vkcURHC_5TJ6M6-hcf7DkI");'>
+<div class="flex flex-col gap-4 text-center max-w-4xl">
+<h1 class="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight tracking-tighter">Driving Economic Value, Sustainability, and Industrial Transformation</h1>
+<p class="text-white/80 text-base md:text-lg lg:text-xl font-normal leading-relaxed max-w-3xl mx-auto">Noble Edge Group is at the forefront of pioneering innovation across vital global sectors. We are committed to creating sustainable economic value and leading industrial advancement for a prosperous, resilient future.</p>
+</div>
+<div class="flex-wrap gap-4 flex justify-center mt-6">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-background-dark text-base font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+<span class="truncate">Explore Our Sectors</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary/20 text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 transition-colors">
+<span class="truncate">Apply for Funding</span>
+</button>
+</div>
+</div>
+</div>
+<div>
+<div class="px-4 md:px-6 mb-6 text-center">
+<h2 class="text-white text-3xl md:text-4xl font-bold leading-tight tracking-[-0.015em]">Our Core Sectors</h2>
+<p class="text-white/80 text-base md:text-lg max-w-3xl mx-auto mt-2">Specializing in key industries that power the global economy and sustain communities.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 p-4 md:p-0">
+<a class="group relative bg-cover bg-center flex flex-col gap-3 rounded-xl justify-end p-6 aspect-[4/3] md:aspect-auto md:h-96 overflow-hidden" data-alt="An offshore oil rig at sunset." href="#" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADBMuja83YQmUOaKdDp4yH5ud6uiHGWvvNSatwntsA7z_bDkKDK-MPnBRICvpp3-9F8niy_5CjpY-ISQCpAfXKIsg9Hap27J8Q9_UAjP4ezt0uyYGL0QaG3Xm-CLZghAzJHlferJ1FdxF0aPy7t3AssVOEJmT5vjHTqDKQhwBJW87uwKev6ySXEB19vM26VXKvTkHdKc6xrBQupU21ZnZNmd7Z-FxxGxIQs1aNYq355J2kHnWfeseY8B3C--AcQZckIa6LqlJw11w");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent group-hover:from-black/80 transition-all"></div>
+<div class="relative z-10 transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+<h3 class="text-white text-2xl font-bold leading-tight">Oil &amp; Gas</h3>
+<p class="text-white/80 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Powering progress with responsible energy exploration and production.</p>
+</div>
+</a>
+<a class="group relative bg-cover bg-center flex flex-col gap-3 rounded-xl justify-end p-6 aspect-[4/3] md:aspect-auto md:h-96 overflow-hidden" data-alt="A vast, lush green field of crops under a blue sky." href="#" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBlRBgpchq_esmqn0_NKPwa7pCN9F6If2pHekp6UeX8z7PbB02HnqoSploNN1wukaiADxgBocDk42NPQQBb6mF5XDdFpPvmRuGLeviJ461MZfCDsKW7yx-3G5aPN4I-OaSN87uCEnGnGt1tqco7QdwAQamBhpG8Remxyfl-z8m-sSt0Ovo2hdVwDuE8fVoKVlm2ihHCp4mAzCei6dFqx8HNnJ4mPScTBqY2j3WNz1OgNbckY6B2zdQi9CYs3IGop8EDRlD4EDYP9SU");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent group-hover:from-black/80 transition-all"></div>
+<div class="relative z-10 transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+<h3 class="text-white text-2xl font-bold leading-tight">Agribusiness</h3>
+<p class="text-white/80 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Cultivating a sustainable future through innovative agricultural practices.</p>
+</div>
+</a>
+<a class="group relative bg-cover bg-center flex flex-col gap-3 rounded-xl justify-end p-6 aspect-[4/3] md:aspect-auto md:h-96 overflow-hidden" data-alt="Molten gold being poured in a foundry." href="#" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANAaw6IXYSGDN_SGQ06O6NXVEAggsAL4css7snjIt2G3IeQ5OeKeVUkgmkocrStFDuNLuPbDmrH-aFpkUW_MoXxK0la4I601YnpQyIHbpphBGQDTGh5stcAxoiPnXgAvD6sxvFNUjnTKFOpjNwovHuvjublEA0urSWrmNtvHOKltMi7g7Rlmrmu3Z_KHQ1OElcnlrk0yb7v-j7kW5qxHqr1eeCtdUZkZIvL-DMqihKxL00xykqfYRCdupL0Tehwaj8CuCGpCPUH0I");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent group-hover:from-black/80 transition-all"></div>
+<div class="relative z-10 transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+<h3 class="text-white text-2xl font-bold leading-tight">Gold &amp; Precious Metals</h3>
+<p class="text-white/80 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Unearthing value with a commitment to ethical and sustainable mining.</p>
+</div>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-10 px-4 md:px-6 py-10 @container">
+<div class="flex flex-col gap-4 text-center items-center">
+<h1 class="text-white tracking-tight text-3xl md:text-4xl font-bold leading-tight max-w-3xl">Opportunities with Noble Edge</h1>
+<p class="text-white/80 text-base md:text-lg font-normal leading-normal max-w-3xl">We are committed to fostering growth and innovation. Discover how you can partner with us to build a successful future.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+<div class="flex flex-1 flex-col gap-4 rounded-xl border border-white/10 bg-white/5 p-6 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-primary" style="font-size: 32px;">work</span>
+<div class="flex flex-col gap-1">
+<h2 class="text-white text-lg font-bold leading-tight">Careers</h2>
+<p class="text-white/70 text-sm font-normal leading-normal">Join a team of innovators and leaders dedicated to making a global impact. Explore rewarding career paths.</p>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-4 rounded-xl border border-white/10 bg-white/5 p-6 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-primary" style="font-size: 32px;">paid</span>
+<div class="flex flex-col gap-1">
+<h2 class="text-white text-lg font-bold leading-tight">Grants &amp; Funding</h2>
+<p class="text-white/70 text-sm font-normal leading-normal">We provide funding for groundbreaking projects that align with our mission of sustainability and transformation.</p>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-4 rounded-xl border border-white/10 bg-white/5 p-6 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-primary" style="font-size: 32px;">groups</span>
+<div class="flex flex-col gap-1">
+<h2 class="text-white text-lg font-bold leading-tight">Business Assistance</h2>
+<p class="text-white/70 text-sm font-normal leading-normal">Leverage our expertise and resources to help your business thrive and reach its full potential.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 md:px-6 py-10 text-center flex flex-col items-center gap-4">
+<h2 class="text-white text-3xl md:text-4xl font-bold leading-tight tracking-[-0.015em] max-w-3xl">Our Commitment to a Sustainable Future</h2>
+<p class="text-white/80 text-base md:text-lg font-normal leading-relaxed max-w-4xl">At Noble Edge Group, we are dedicated to pioneering industrial transformation through ethical practices and sustainable innovation. We believe in creating lasting economic value that benefits not only our stakeholders but also the communities and environments in which we operate. Our mission is to build a better, more prosperous world for generations to come.</p>
+</div>
+</main>
+<footer class="border-t border-solid border-white/10 mt-10 px-4 md:px-6 py-10">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+<div class="col-span-2 md:col-span-4 lg:col-span-1 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="size-7 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+</svg>
+</div>
+<h3 class="text-white text-lg font-bold">Noble Edge Group</h3>
+</div>
+<p class="text-white/60 text-sm">Pioneering industrial innovation for a brighter future.</p>
+</div>
+<div class="flex flex-col gap-3 col-span-1">
+<h4 class="text-white font-semibold text-sm">Sectors</h4>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Oil &amp; Gas</a>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Agribusiness</a>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Gold &amp; Precious Metals</a>
+</div>
+<div class="flex flex-col gap-3 col-span-1">
+<h4 class="text-white font-semibold text-sm">Opportunities</h4>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Careers</a>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Grants &amp; Funding</a>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Business Assistance</a>
+</div>
+<div class="flex flex-col gap-3 col-span-1">
+<h4 class="text-white font-semibold text-sm">Company</h4>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">About Us</a>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Contact Us</a>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-3 col-span-1">
+<h4 class="text-white font-semibold text-sm">Connect</h4>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">LinkedIn</a>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Twitter</a>
+<a class="text-white/60 hover:text-primary text-sm transition-colors" href="#">Facebook</a>
+</div>
+</div>
+<div class="border-t border-solid border-white/10 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="text-white/50 text-xs text-center sm:text-left">© 2024 Noble Edge Group. All Rights Reserved.</p>
+<div class="flex gap-4">
+</div>
+</div>
+</footer>
+</div>
+</div>
+</div>
+<script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</div>
+
 </body>
 </html>

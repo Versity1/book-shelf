@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+    <main>
+        <h2>Welcome to My Website</h2>
+        <img src="{% static 'images/sod.jpg' %}" alt="Sod image">
+        <p>This is the home page of my website. Here you can find various information and resources.</p>
+    </main>
+{% endblock %}

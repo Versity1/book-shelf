@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+    <main>
+        <h2 class="text-center text-primary">Register Now</h2>
+        <!-- register form will go here -->
+        <div class="container">
+            <form method="post" class="my-5 py-2">
+            {% csrf_token %}
+            <label class="form-label" for="username">Username:</label>
+            <input class="form-control" type="text" id="username" name="username" required><br><br>
+            
+            <label class="form-label" for="email">Email:</label>
+            <input class="form-control" type="email" id="email" name="email" required><br><br>
+            
+            <label class="form-label" for="password">Password:</label>
+            <input class="form-control" type="password" id="password" name="password" required><br><br>
+            <!-- confirm password -->
+            <label class="form-label" for="confirm_password">Confirm Password:</label>
+            <input class="form-control" type="password" id="confirm_password" name="confirm_password" required><br><br>
+
+            <button class="btn btn-primary" type="submit">Register</button>
+        </div>
+    </main>
+{% endblock %}
